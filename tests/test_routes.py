@@ -81,3 +81,24 @@ def test_sitemap_contains_shows(client):
     # Spot-check: first and last show in the index are both listed.
     assert shows[0]["link"] in body
     assert shows[-1]["link"] in body
+
+
+def test_evening_show_stays_upcoming_after_utc_midnight(app, monkeypatch):
+    """At 6pm Mountain it's already tomorrow in UTC; today's show must stay listed."""
+    from datetime import datetime, time, timedelta, timezone
+
+    import alexkaufmanlive.content as content
+
+    show = all_shows()[-1]
+    show_day = show["show_date"]
+    # 01:00 UTC the next day == 6pm Mountain on the show day.
+    fake_now = datetime.combine(show_day + timedelta(days=1), time(1), timezone.utc)
+
+    class FakeDatetime(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return fake_now.astimezone(tz)
+
+    monkeypatch.setattr(content, "datetime", FakeDatetime)
+    assert content.site_today() == show_day
+    assert show in content.upcoming_shows()

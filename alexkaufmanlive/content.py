@@ -15,6 +15,7 @@ the `/git_update` webhook, which touches the WSGI file).
 import json
 import pathlib
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 import frontmatter
 from flask import current_app
@@ -27,6 +28,15 @@ from .services.markdown import render_page, render_responsive_picture
 _shows_by_link: dict[str, dict] = {}
 _shows_sorted: list[dict] = []  # ascending by show_date
 _image_manifest: dict[str, dict] = {}
+
+# The server clock is UTC, which rolls over to tomorrow at 5pm Mountain
+# and hid same-day evening shows. "Today" is judged in Mountain time.
+SITE_TZ = ZoneInfo("America/Denver")
+
+
+def site_today() -> date:
+    """Today's date in the site's local timezone (not the server's)."""
+    return datetime.now(SITE_TZ).date()
 
 
 def load_shows(app):
@@ -232,7 +242,7 @@ def all_shows() -> list[dict]:
 
 def upcoming_shows(today: date | None = None) -> list[dict]:
     """Shows on or after today, ascending by date."""
-    today = today or date.today()
+    today = today or site_today()
     return [s for s in _shows_sorted if s["show_date"] >= today]
 
 
@@ -260,7 +270,7 @@ def past_shows_page(
 
     Returns (shows_in_page, has_next).
     """
-    today = today or date.today()
+    today = today or site_today()
     past = [s for s in reversed(_shows_sorted) if s["show_date"] < today]
     offset = max(0, (page - 1) * per_page)
     window = past[offset : offset + per_page + 1]
