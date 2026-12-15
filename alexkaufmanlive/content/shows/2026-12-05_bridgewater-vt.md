@@ -1,5 +1,5 @@
 ---
-title: "Vermont Comedy Festival: Saturday Early Show"
+title: "Vermont Comedy Festival"
 show_date: 2026-12-05
 redirect: https://www.eventbrite.com/e/vermont-comedy-festival-saturday-early-show-tickets-2003921186212
 meta:

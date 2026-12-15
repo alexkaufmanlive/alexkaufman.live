@@ -1,5 +1,5 @@
 ---
-title: "Ottauquechee Yacht Club Presents: Vermont Comedy Festival Showcase"
+title: "Vermont Comedy Festival"
 show_date: 2026-12-06
 redirect: https://www.eventbrite.com/e/ottauquechee-yacht-club-presents-vermont-comedy-festival-showcase-tickets-2003920768964
 meta:
