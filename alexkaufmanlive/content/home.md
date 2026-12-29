@@ -3,6 +3,7 @@
 # {{ tagline }}
 
 {% if not epk %}
+
 ## Upcoming Shows
 
 {{ parts.show_list(upcoming_shows) }}
@@ -14,9 +15,9 @@
 
 <div class="about">
 
-Alex Kaufman is a former physicist who swapped science for stand-up while waiting for the heat death of the universe. Alex started performing stand-up in Tacoma, Washington and has been based out of Bozeman, Montana. His comedy draws on his experiences in physics, growing up as a military kid, and his laser-focused eye for the absurd.
+Alex Kaufman is a former physicist who swapped science for stand-up while waiting for the heat death of the universe. Alex started performing stand-up in Tacoma, Washington, came up in Montana, and is now based in Denver, Colorado. His comedy draws on his experiences in physics, growing up as a military kid, and his laser-focused eye for the absurd.
 
-Alex has featured for Kyle Kinane, Sean Patton, and more, and performed at festivals including the 2026 Asheville Comedy Festival, North Carolina Comedy Festival, and The Loons on the Lake Comedy Festival. He has also been featured in volume 2 of Bar Comedy USA's [America's Best Bar Comics](https://www.amazon.com/dp/B0DPN2CGH9). You can catch him performing at clubs, festivals, and shows around the country.
+Now based in Denver, Alex performs at clubs, festivals, and shows around the country. He has featured for Kyle Kinane, Sean Patton, and more, and performed at festivals including the 2026 Asheville Comedy Festival, North Carolina Comedy Festival, and The Loons on the Lake Comedy Festival. He has also been featured in volume 2 of Bar Comedy USA's [America's Best Bar Comics](https://www.amazon.com/dp/B0DPN2CGH9).
 
 {% if not epk %}
 During undergrad he founded the now iconic Bob's Comedy Jive and during grad school started the production company Bone Dry Comedy. An accomplished producer, Alex brought dozens of headliners to perform in cities all over Montana including Amy Miller, Billy Wayne Davis, and Kate Willett.
@@ -35,6 +36,7 @@ During undergrad he founded the now iconic Bob's Comedy Jive and during grad sch
 </div>
 
 {% if epk %}<!--epk-split-->{% endif %}
+
 ## Social Media
 
 <div class="social-media">
